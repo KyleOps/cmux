@@ -116,14 +116,21 @@ private final class DeferredListFileExplorerProvider: FileExplorerProvider {
 
 private final class CountingFileExplorerOutlineView: NSOutlineView {
     private(set) var reloadItemCallCount = 0
+    private(set) var itemAtRowCallCount = 0
 
     override func reloadItem(_ item: Any?, reloadChildren: Bool) {
         reloadItemCallCount += 1
         super.reloadItem(item, reloadChildren: reloadChildren)
     }
 
-    func resetReloadItemCallCount() {
+    override func item(atRow row: Int) -> Any? {
+        itemAtRowCallCount += 1
+        return super.item(atRow: row)
+    }
+
+    func resetMetrics() {
         reloadItemCallCount = 0
+        itemAtRowCallCount = 0
     }
 }
 
@@ -204,10 +211,48 @@ struct FileExplorerStoreTests {
         coordinator.outlineView = outlineView
 
         coordinator.reloadIfNeeded()
-        outlineView.resetReloadItemCallCount()
+        outlineView.resetMetrics()
         coordinator.reloadIfNeeded()
 
         #expect(outlineView.reloadItemCallCount == 0)
+    }
+
+    @Test
+    func scopedNodeChangeDoesNotScanLargeOutline() async throws {
+        let store = FileExplorerStore()
+        let state = FileExplorerState()
+        let directory = FileExplorerNode(name: "Sources", path: "/project/Sources", isDirectory: true)
+        let siblingFiles = (0..<1_000).map {
+            FileExplorerNode(name: "File\($0).swift", path: "/project/File\($0).swift", isDirectory: false)
+        }
+        store.rootPath = "/project"
+        store.rootNodes = [directory] + siblingFiles
+
+        let coordinator = FileExplorerPanelView.Coordinator(
+            store: store,
+            state: state,
+            onOpenFilePreview: { _ in }
+        )
+        let outlineView = CountingFileExplorerOutlineView(frame: NSRect(x: 0, y: 0, width: 320, height: 240))
+        let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("files"))
+        outlineView.addTableColumn(column)
+        outlineView.outlineTableColumn = column
+        outlineView.dataSource = coordinator
+        outlineView.delegate = coordinator
+        coordinator.outlineView = outlineView
+
+        coordinator.reloadIfNeeded()
+        #expect(outlineView.numberOfRows == 1_001)
+        outlineView.resetMetrics()
+
+        store.expand(node: directory)
+        try await waitFor("scoped node refresh") {
+            outlineView.reloadItemCallCount > 0
+        }
+        coordinator.reloadIfNeeded()
+
+        #expect(outlineView.reloadItemCallCount <= 2)
+        #expect(outlineView.itemAtRowCallCount < 20)
     }
 
     @Test

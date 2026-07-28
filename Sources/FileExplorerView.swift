@@ -92,9 +92,10 @@ struct FileExplorerPanelView: NSViewRepresentable {
         var onContainerChange: ((FileExplorerContainerView?) -> Void)?
         weak var containerView: FileExplorerContainerView?
         weak var outlineView: NSOutlineView?
-        private var lastRootNodeIdentities: [ObjectIdentifier]?
-        private var lastVisibleNodeRevisions: [ObjectIdentifier: Int] = [:]
-        private var lastGitStatusByPath: [String: GitFileStatus] = [:]
+        private var lastRootNodesRevision = -1
+        private var outlineChangeObserverID: UUID?
+        private var pendingOutlineChanges: [FileExplorerOutlineChange] = []
+        private var outlineChangeFlushTask: Task<Void, Never>?
         private var observationCancellable: AnyCancellable?
         private var styleObserver: Any?
         private var isUpdatingOutlineProgrammatically = false
@@ -115,6 +116,7 @@ struct FileExplorerPanelView: NSViewRepresentable {
             self.onContainerChange = onContainerChange
             super.init()
             observeStore()
+            observeOutlineChanges()
             styleObserver = NotificationCenter.default.addObserver(
                 forName: .fileExplorerStyleDidChange, object: nil, queue: .main
             ) { [weak self] _ in
@@ -126,7 +128,6 @@ struct FileExplorerPanelView: NSViewRepresentable {
                     outlineView.reloadData()
                     self.restoreExpansionState(self.store.expandedPaths, in: outlineView)
                     self.applyStoredSelection(in: outlineView, fallbackToFirstVisible: false, scroll: false)
-                    self.recordVisibleState(in: outlineView)
                 }
             }
         }
@@ -155,6 +156,10 @@ struct FileExplorerPanelView: NSViewRepresentable {
         }
 
         deinit {
+            outlineChangeFlushTask?.cancel()
+            if let outlineChangeObserverID {
+                store.removeOutlineChangeObserver(outlineChangeObserverID)
+            }
             if let observer = styleObserver {
                 NotificationCenter.default.removeObserver(observer)
             }
@@ -170,6 +175,31 @@ struct FileExplorerPanelView: NSViewRepresentable {
                 }
         }
 
+        private func observeOutlineChanges() {
+            outlineChangeObserverID = store.observeOutlineChanges { [weak self] change in
+                self?.enqueueOutlineChange(change)
+            }
+        }
+
+        private func enqueueOutlineChange(_ change: FileExplorerOutlineChange) {
+            pendingOutlineChanges.append(change)
+            guard outlineChangeFlushTask == nil else { return }
+            outlineChangeFlushTask = Task { @MainActor [weak self] in
+                await Task.yield()
+                self?.flushPendingOutlineChanges()
+            }
+        }
+
+        @MainActor
+        private func flushPendingOutlineChanges() {
+            let changes = pendingOutlineChanges
+            pendingOutlineChanges.removeAll(keepingCapacity: true)
+            outlineChangeFlushTask = nil
+            for change in changes {
+                applyOutlineChange(change)
+            }
+        }
+
         @MainActor
         func reloadIfNeeded() {
             guard let outlineView else { return }
@@ -181,18 +211,13 @@ struct FileExplorerPanelView: NSViewRepresentable {
                 statusMessage: store.rootStatusMessage
             )
 
-            let rootNodeIdentities = store.rootNodes.map(ObjectIdentifier.init)
+            guard store.rootNodesRevision != lastRootNodesRevision else { return }
+            lastRootNodesRevision = store.rootNodesRevision
             withProgrammaticOutlineUpdate {
-                if rootNodeIdentities != lastRootNodeIdentities {
-                    lastRootNodeIdentities = rootNodeIdentities
-                    let expandedPaths = store.expandedPaths
-                    outlineView.reloadData()
-                    restoreExpansionState(expandedPaths, in: outlineView)
-                } else {
-                    refreshLoadedNodes(in: outlineView)
-                }
+                let expandedPaths = store.expandedPaths
+                outlineView.reloadData()
+                restoreExpansionState(expandedPaths, in: outlineView)
                 applyStoredSelection(in: outlineView, fallbackToFirstVisible: false, scroll: false)
-                recordVisibleState(in: outlineView)
             }
         }
 
@@ -205,47 +230,34 @@ struct FileExplorerPanelView: NSViewRepresentable {
             }
         }
 
-        private func refreshLoadedNodes(in outlineView: NSOutlineView) {
-            let visibleNodes = (0..<outlineView.numberOfRows).compactMap {
-                outlineView.item(atRow: $0) as? FileExplorerNode
-            }
-            for node in visibleNodes {
-                let identity = ObjectIdentifier(node)
-                let presentationChanged = lastVisibleNodeRevisions[identity] != node.presentationRevision
-                let gitStatusChanged = lastGitStatusByPath[node.path] != store.gitStatusByPath[node.path]
-
-                if node.isDirectory {
-                    let isCurrentlyExpanded = outlineView.isItemExpanded(node)
-                    let shouldBeExpanded = store.expandedPaths.contains(node.path)
-
-                    if shouldBeExpanded && !isCurrentlyExpanded && node.children != nil {
+        private func applyOutlineChange(_ change: FileExplorerOutlineChange) {
+            guard let outlineView else { return }
+            withProgrammaticOutlineUpdate {
+                switch change {
+                case .nodeChanged(let node, let reloadChildren):
+                    guard outlineView.row(forItem: node) >= 0 else { return }
+                    outlineView.reloadItem(node, reloadChildren: reloadChildren)
+                    if reloadChildren, store.expandedPaths.contains(node.path) {
+                        outlineView.expandItem(node)
+                    }
+                case .expansionChanged(let node, let isExpanded):
+                    guard outlineView.row(forItem: node) >= 0 else { return }
+                    if isExpanded, node.children != nil {
                         outlineView.reloadItem(node, reloadChildren: true)
                         outlineView.expandItem(node)
-                    } else if !shouldBeExpanded && isCurrentlyExpanded {
+                    } else if !isExpanded, outlineView.isItemExpanded(node) {
                         outlineView.collapseItem(node)
-                    } else if presentationChanged {
-                        outlineView.reloadItem(node, reloadChildren: true)
-                        if shouldBeExpanded {
-                            outlineView.expandItem(node)
-                        }
-                    } else if gitStatusChanged {
+                    } else {
                         outlineView.reloadItem(node, reloadChildren: false)
                     }
-                } else if presentationChanged || gitStatusChanged {
-                    outlineView.reloadItem(node, reloadChildren: false)
+                case .gitStatusChanged(let nodes):
+                    for node in nodes where outlineView.row(forItem: node) >= 0 {
+                        outlineView.reloadItem(node, reloadChildren: false)
+                    }
+                case .selectionChanged:
+                    applyStoredSelection(in: outlineView, fallbackToFirstVisible: false, scroll: false)
                 }
             }
-        }
-
-        private func recordVisibleState(in outlineView: NSOutlineView) {
-            var revisions: [ObjectIdentifier: Int] = [:]
-            revisions.reserveCapacity(outlineView.numberOfRows)
-            for row in 0..<outlineView.numberOfRows {
-                guard let node = outlineView.item(atRow: row) as? FileExplorerNode else { continue }
-                revisions[ObjectIdentifier(node)] = node.presentationRevision
-            }
-            lastVisibleNodeRevisions = revisions
-            lastGitStatusByPath = store.gitStatusByPath
         }
 
         // MARK: - NSOutlineViewDataSource
