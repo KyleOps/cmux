@@ -1,6 +1,6 @@
 import Foundation
 
-enum AgentHibernationReclaimTrigger: Sendable {
+enum AgentHibernationReclaimTrigger: Equatable, Sendable {
     case scheduled
     case systemMemoryPressure
 }
@@ -12,9 +12,15 @@ enum AgentHibernationPlanner {
         now: TimeInterval,
         trigger: AgentHibernationReclaimTrigger = .scheduled
     ) -> Set<AgentHibernationPanelKey> {
-        guard settings.enabled else { return [] }
         let liveRestorable = inputs.filter { $0.hasRestorableAgent && $0.isLive }
-        let excess = liveRestorable.count - settings.maxLiveTerminals
+        let excess: Int
+        switch trigger {
+        case .scheduled:
+            guard settings.enabled else { return [] }
+            excess = liveRestorable.count - settings.maxLiveTerminals
+        case .systemMemoryPressure:
+            excess = liveRestorable.count
+        }
         guard excess > 0 else { return [] }
 
         // Live scoped processes still create cap pressure, but they are not
@@ -26,7 +32,10 @@ enum AgentHibernationPlanner {
                     input.lifecycle.allowsHibernation &&
                     !input.isTemporarilyUnableToProtect &&
                     !input.hasUnconfirmedTerminalInput &&
-                    now - input.lastActivityAt >= settings.idleSeconds
+                    (
+                        trigger == .systemMemoryPressure ||
+                            now - input.lastActivityAt >= settings.idleSeconds
+                    )
             }
             .sorted { lhs, rhs in
                 if lhs.lastActivityAt == rhs.lastActivityAt {

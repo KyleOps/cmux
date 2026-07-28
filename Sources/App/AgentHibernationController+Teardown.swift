@@ -24,13 +24,18 @@ extension AgentHibernationController {
     /// SIGTERM / pty-close can trigger Claude's interrupted-exit transcript rewrite,
     /// so the teardown is sequenced after it rather than racing it; the re-validation
     /// below covers disable/stop and anything else that changed during the brief I/O hop.
-    func beginConfirmedTeardowns(_ requests: [ConfirmedTeardownRequest]) {
+    func beginConfirmedTeardowns(
+        _ requests: [ConfirmedTeardownRequest],
+        onCompletion: (@MainActor (Int) -> Void)? = nil
+    ) {
         guard !requests.isEmpty else { return }
         Task { @MainActor in
+            var hibernatedCount = 0
             defer {
                 for request in requests {
                     self.clearInFlightTeardown(request.record.key, requestID: request.requestID)
                 }
+                onCompletion?(hibernatedCount)
             }
 
             var snapshotOutcomes = await Self.snapshotOutcomes(for: requests)
@@ -178,6 +183,7 @@ extension AgentHibernationController {
                     agent: record.agent,
                     lastActivityAt: Date(timeIntervalSince1970: request.effectiveLastActivityAt)
                 )
+                hibernatedCount += 1
                 guard let snapshot else { continue }
                 if self.armPostTeardownRestoreMonitor(snapshot: snapshot, processIDs: record.processIDs) {
                     restoreOwnedSnapshotPaths.insert(snapshot.snapshotPath)
