@@ -9768,6 +9768,10 @@ struct ContentView: View {
         restoreFocus: Bool,
         preferredFocusTarget: CommandPaletteRestoreFocusTarget?
     ) {
+        let inputWindow = commandPaletteInputWindow
+        if let observedWindow {
+            commandPaletteWindowPanelController(for: observedWindow).dismissImmediately()
+        }
         let focusTarget = preferredFocusTarget ?? commandPaletteRestoreFocusTarget
 #if DEBUG
         if case .workspaceDescriptionInput(let target) = commandPaletteMode {
@@ -9809,7 +9813,7 @@ struct ContentView: View {
         commandPaletteTerminalOpenTargetAvailability = []
         isCommandPaletteSearchPending = false
         commandPalettePendingActivation = nil
-        if let window = commandPaletteInputWindow {
+        if let window = inputWindow {
             _ = window.makeFirstResponder(nil)
         }
         syncCommandPaletteDebugStateForObservedWindow()
