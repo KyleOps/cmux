@@ -1,0 +1,7 @@
+Last login: Mon Jul 27 03:46:59 on ttys004
+lawrence in ~/fun λ printf 'gmem26 tab 1 ready
+quote> '
+gmem26 tab 1 ready
+lawrence in ~/fun λ echo 'gmem26 five-tab renderer preflight: active tab restored'
+gmem26 five-tab renderer preflight: active tab restored
+lawrence in ~/fun λ 

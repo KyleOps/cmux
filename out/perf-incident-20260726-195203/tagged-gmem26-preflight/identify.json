@@ -1,0 +1,22 @@
+{
+  "app_bundle_path" : "/Users/lawrence/Library/Developer/Xcode/DerivedData/cmux-gmem26/Build/Products/Debug/cmux DEV gmem26.app",
+  "app_cli_path" : "/Users/lawrence/Library/Developer/Xcode/DerivedData/cmux-gmem26/Build/Products/Debug/cmux DEV gmem26.app/Contents/Resources/bin/cmux",
+  "app_executable_path" : "/Users/lawrence/Library/Developer/Xcode/DerivedData/cmux-gmem26/Build/Products/Debug/cmux DEV gmem26.app/Contents/MacOS/cmux DEV",
+  "bundle_identifier" : "com.cmuxterm.app.debug.gmem26",
+  "caller" : null,
+  "focused" : {
+    "is_browser_surface" : false,
+    "pane_id" : "32C0024B-FD86-42C6-8479-D3A81A9AF6B4",
+    "pane_ref" : "pane:6",
+    "surface_id" : "44FEEB1F-948C-4872-9198-F9D5AAF7EECD",
+    "surface_ref" : "surface:6",
+    "surface_type" : "terminal",
+    "tab_id" : "44FEEB1F-948C-4872-9198-F9D5AAF7EECD",
+    "tab_ref" : "tab:6",
+    "window_id" : "D9BFC775-537E-4270-856C-AC3FF37C3744",
+    "window_ref" : "window:2",
+    "workspace_id" : "E0F1F70D-F20D-4D66-9B43-6E271488548A",
+    "workspace_ref" : "workspace:6"
+  },
+  "socket_path" : "/tmp/cmux-debug-gmem26.sock"
+}

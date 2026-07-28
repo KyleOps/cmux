@@ -1,0 +1,51 @@
+======================================================================
+ghostty [38446]: 64-bit    Footprint: 287 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+ 196 MB        0 B          0 B        132    Owned physical footprint (unmapped) (graphics)
+  41 MB        0 B          0 B         26    MALLOC_SMALL
+  12 MB        0 B          0 B         26    IOSurface
+8048 KB        0 B      2288 KB         75    IOAccelerator (graphics)
+6656 KB        0 B          0 B         79    Owned physical footprint (unmapped)
+4592 KB        0 B          0 B          1    MALLOC_LARGE
+3120 KB        0 B          0 B         65    stack
+2736 KB        0 B          0 B         36    untagged (VM_ALLOCATE)
+2486 KB        0 B          0 B        887    __DATA_DIRTY
+2373 KB      16 KB          0 B        981    __DATA
+2224 KB        0 B          0 B         59    CoreAnimation
+1696 KB        0 B          0 B         12    MALLOC metadata
+ 897 KB        0 B          0 B          1    page table
+ 720 KB        0 B        16 KB         10    app-specific tag 1
+ 679 KB        0 B          0 B        641    __AUTH
+ 624 KB        0 B          0 B          5    CoreUI image data
+ 560 KB        0 B          0 B          2    CG image
+ 528 KB        0 B          0 B          2    CoreImage
+ 510 KB        0 B          0 B       2567    unused dyld shared cache area
+ 256 KB        0 B          0 B          1    MALLOC_TINY
+ 161 KB     208 KB          0 B       1038    __DATA_CONST
+ 128 KB        0 B          0 B          1    Accelerate image backing stores
+ 128 KB        0 B          0 B         10    IOKit
+ 112 KB        0 B          0 B       1030    __AUTH_CONST
+ 112 KB        0 B          0 B          2    __TPRO_CONST
+  64 KB        0 B          0 B          2    IOAccelerator
+  48 KB        0 B          0 B          2    MALLOC_NANO
+  32 KB        0 B          0 B          1    Activity Tracing
+  32 KB        0 B          0 B          2    CoreGraphics
+  32 KB        0 B          0 B          2    ColorSync
+  16 KB        0 B          0 B          1    tag 22
+  16 KB        0 B          0 B          2    Foundation
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B      27 MB          0 B         57    mapped file
+    0 B    8544 KB          0 B       1061    __TEXT
+    0 B     272 KB          0 B          6    __LINKEDIT
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    ---        ---          ---        ---    ---
+ 287 MB      35 MB      2304 KB       8830    TOTAL
+
+Auxiliary data:
+    phys_footprint: 287 MB
+    phys_footprint_peak: 359 MB
+

@@ -1,0 +1,1 @@
+98820     1 569712 01:19 /Users/lawrence/Library/Developer/Xcode/DerivedData/cmux-gmem26/Build/Products/Debug/cmux DEV gmem26.app/Contents/MacOS/cmux DEV

@@ -1,0 +1,6 @@
+72282  7458 156640 435797008       01:56 /tmp/terminal-memory-competitors-20260726/apps/TermyBench.app/Contents/MacOS/termy
+72685 72282   3328 435308752       01:56 /bin/zsh -i -l
+77342 72282   3312 435309104       01:41 /bin/zsh -i -l
+77387 72282   3328 435308656       01:40 /bin/zsh -i -l
+77439 72282   3296 435309136       01:40 /bin/zsh -i -l
+77484 72282   3328 435309200       01:40 /bin/zsh -i -l

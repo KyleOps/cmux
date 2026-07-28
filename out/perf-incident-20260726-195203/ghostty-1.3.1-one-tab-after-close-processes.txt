@@ -1,0 +1,2 @@
+20580     1 175664 436012768 /private/tmp/ghostty-memory-bench-20260726-195203/Ghostty Memory Bench.app/Contents/MacOS/ghostty --config-default-files=false --title=GHOSTTY-MEM-BENCH --window-save-state=never --quit-after-last-window-closed=true --confirm-close-surface=false --shell-integration=none --command=direct:/bin/zsh -f --window-width=80 --window-height=24 --scrollback-limit=50000000
+21535 20580  10384 435312800 /usr/bin/login -flp lawrence /bin/zsh -f

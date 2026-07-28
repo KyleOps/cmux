@@ -1,0 +1,55 @@
+======================================================================
+cmux DEV [98820]: 64-bit    Footprint: 407 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+ 195 MB        0 B          0 B        121    Owned physical footprint (unmapped) (graphics)
+ 111 MB        0 B       176 MB         87    MALLOC_SMALL
+  32 MB        0 B          0 B         13    CG image
+  23 MB        0 B          0 B         21    IOSurface
+8064 KB        0 B      4576 KB         76    IOAccelerator (graphics)
+7264 KB        0 B          0 B         93    CoreAnimation
+6113 KB     656 KB          0 B       1076    __DATA
+5072 KB        0 B        80 KB         80    stack
+4592 KB        0 B       224 KB         33    untagged (VM_ALLOCATE)
+3712 KB        0 B          0 B         68    Owned physical footprint (unmapped)
+2852 KB        0 B          0 B        940    __DATA_DIRTY
+2656 KB        0 B          0 B         14    MALLOC metadata
+1520 KB        0 B      1200 KB         10    app-specific tag 1
+1346 KB        0 B          0 B          1    page table
+1218 KB        0 B          0 B        703    __AUTH
+ 650 KB        0 B          0 B       2737    unused dyld shared cache area
+ 574 KB    2144 KB          0 B       1133    __DATA_CONST
+ 544 KB        0 B          0 B          4    CoreUI image data
+ 256 KB        0 B          0 B          1    MALLOC_TINY
+ 128 KB        0 B          0 B          1    Accelerate image backing stores
+ 128 KB        0 B          0 B         10    IOKit
+ 128 KB        0 B          0 B          2    __TPRO_CONST
+ 112 KB        0 B          0 B       1100    __AUTH_CONST
+  80 KB        0 B          0 B          3    MALLOC_NANO
+  64 KB        0 B          0 B          2    IOAccelerator
+  64 KB        0 B          0 B          1    tag 22
+  48 KB        0 B          0 B          1    Activity Tracing
+  48 KB        0 B          0 B          3    ColorSync
+  32 KB        0 B       160 KB          5    SQLite page cache
+  32 KB        0 B          0 B          1    CG raster data
+  32 KB        0 B          0 B          2    CoreGraphics
+  16 KB        0 B          0 B          1    Foundation
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B        0 B      8192 KB          1    MALLOC_LARGE
+    0 B     105 MB          0 B       1156    __TEXT
+    0 B      23 MB          0 B         63    mapped file
+    0 B      14 MB          0 B         30    __LINKEDIT
+    0 B     864 KB          0 B         46    skywalk (network) (nofootprint)
+    0 B     240 KB          0 B         15    Owned physical footprint (unmapped) (network) (nofootprint)
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B         29    skywalk
+    0 B        0 B          0 B          1    __CTF
+    ---        ---          ---        ---    ---
+ 407 MB     146 MB       190 MB       9688    TOTAL
+
+Auxiliary data:
+    phys_footprint: 407 MB
+    phys_footprint_peak: 531 MB
+

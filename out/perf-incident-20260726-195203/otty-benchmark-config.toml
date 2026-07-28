@@ -1,0 +1,4 @@
+on-launch = "new_window"
+window-size = "grid"
+window-cols = 80
+window-rows = 24

@@ -1,0 +1,6 @@
+34869  7458 155024 435755664       01:01 /tmp/terminal-memory-competitors-20260726/apps/TermyLatestBench.app/Contents/MacOS/termy
+35672 34869   3296 435308928       01:00 /bin/zsh -i -l
+44231 34869   3344 435312816       00:50 /bin/zsh -i -l
+44349 34869   3296 435309008       00:49 /bin/zsh -i -l
+44432 34869   3312 435308976       00:49 /bin/zsh -i -l
+44561 34869   3344 435309328       00:49 /bin/zsh -i -l

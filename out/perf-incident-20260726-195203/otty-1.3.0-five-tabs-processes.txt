@@ -1,0 +1,6 @@
+45468  7458 169056 437718848       01:07 /tmp/terminal-memory-competitors-20260726/apps/OttyBench.app/Contents/MacOS/Otty
+45659 45468  10080 435308848       01:06 /usr/bin/login -qflp lawrence /bin/zsh -fc exec -a -zsh /bin/zsh
+49658 45468  10064 435308944       00:51 /usr/bin/login -qflp lawrence /bin/zsh -fc cd '/private/tmp/terminal-memory-competitors-20260726/otty-home' 2>/dev/null; exec -a -zsh /bin/zsh
+49687 45468  10080 435313040       00:51 /usr/bin/login -qflp lawrence /bin/zsh -fc cd '/private/tmp/terminal-memory-competitors-20260726/otty-home' 2>/dev/null; exec -a -zsh /bin/zsh
+49696 45468  10032 435304224       00:51 /usr/bin/login -qflp lawrence /bin/zsh -fc cd '/private/tmp/terminal-memory-competitors-20260726/otty-home' 2>/dev/null; exec -a -zsh /bin/zsh
+49704 45468  10048 435304240       00:50 /usr/bin/login -qflp lawrence /bin/zsh -fc cd '/private/tmp/terminal-memory-competitors-20260726/otty-home' 2>/dev/null; exec -a -zsh /bin/zsh

@@ -1,0 +1,51 @@
+==========================================================================================
+ghostty [20580]: 64-bit    Footprint: 89261160 B (16384 bytes per page)
+==========================================================================================
+
+      Dirty     (Swapped)         Clean   Reclaimable       (Wired)    Regions    Category
+        ---           ---           ---           ---           ---        ---    ---
+ 39288832 B           0 B           0 B      524288 B           0 B         22    MALLOC_SMALL
+ 13271040 B           0 B           0 B           0 B           0 B         27    IOSurface
+  5160960 B           0 B           0 B     7028736 B           0 B         75    IOAccelerator (graphics)
+  4964352 B           0 B           0 B    25165824 B       65536 B         25    Owned physical footprint (unmapped) (graphics)
+  4702208 B           0 B           0 B           0 B           0 B          1    MALLOC_LARGE
+  4079616 B           0 B           0 B     7995392 B           0 B         30    Owned physical footprint (unmapped)
+  2588672 B           0 B           0 B      114688 B           0 B         34    untagged (VM_ALLOCATE)
+  2562340 B           0 B           0 B           0 B           0 B        887    __DATA_DIRTY
+  2288015 B           0 B       16384 B           0 B           0 B        981    __DATA
+  1867776 B           0 B           0 B           0 B           0 B         50    CoreAnimation
+  1687552 B           0 B           0 B           0 B           0 B         12    MALLOC metadata
+   787560 B           0 B           0 B           0 B           0 B          1    page table
+   737280 B           0 B           0 B           0 B           0 B          2    app-specific tag 1
+   678417 B           0 B           0 B           0 B           0 B        641    __AUTH
+   638976 B           0 B           0 B           0 B           0 B         19    stack
+   638976 B           0 B           0 B           0 B           0 B          5    CoreUI image data
+   606208 B           0 B           0 B           0 B           0 B          5    CG image
+   557056 B           0 B           0 B           0 B           0 B          2    os_alloc_once
+   524288 B           0 B           0 B           0 B           0 B          1    CoreImage
+   516188 B           0 B           0 B           0 B           0 B       2567    unused dyld shared cache area
+   278528 B           0 B           0 B           0 B           0 B          1    MALLOC_TINY
+   164632 B           0 B      180224 B           0 B           0 B       1038    __DATA_CONST
+   131072 B           0 B           0 B           0 B           0 B          1    Accelerate image backing stores
+   114688 B           0 B           0 B           0 B           0 B       1030    __AUTH_CONST
+   114632 B           0 B           0 B           0 B           0 B          2    __TPRO_CONST
+    65536 B           0 B           0 B           0 B           0 B          2    IOAccelerator
+    65536 B           0 B           0 B           0 B           0 B          6    IOKit
+    49152 B           0 B           0 B           0 B           0 B          2    MALLOC_NANO
+    32768 B           0 B           0 B           0 B           0 B          1    Activity Tracing
+    32768 B           0 B           0 B           0 B           0 B          2    ColorSync
+    32768 B           0 B           0 B           0 B           0 B          2    CoreGraphics
+    16384 B           0 B           0 B       32768 B           0 B          2    Foundation
+    16384 B           0 B           0 B           0 B           0 B          1    tag 22
+        0 B           0 B    52510720 B           0 B           0 B         56    mapped file
+        0 B           0 B     7847936 B           0 B           0 B       1061    __TEXT
+        0 B           0 B      278528 B           0 B           0 B          6    __LINKEDIT
+        0 B           0 B           0 B           0 B           0 B          1    __FONT_DATA
+        0 B           0 B           0 B           0 B           0 B          1    __CTF
+        ---           ---           ---           ---           ---        ---    ---
+ 89261160 B           0 B    60833792 B    40861696 B       65536 B       8604    TOTAL
+
+Auxiliary data:
+    phys_footprint: 89310312 B
+    phys_footprint_peak: 395871552 B
+
